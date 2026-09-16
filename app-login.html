@@ -6,30 +6,27 @@
   <title>Login | UR Logger</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --blue-950: #07142f;
-      --blue-900: #0b1f46;
-      --gold: #d7a84f;
-      --gold-light: #f0cf82;
-      --text: #f7f2e8;
-      --muted: #c8d0df;
-      --card-border: rgba(240, 207, 130, 0.18);
-      --font-display: 'Fraunces', Georgia, serif;
-      --font-body: 'Public Sans', Arial, Helvetica, sans-serif;
+      --ink: #0A0E13;
+      --ink-raised: #10151C;
+      --paper: #ECE6D6;
+      --muted: #9B9584;
+      --line: rgba(236, 230, 214, 0.16);
+      --line-strong: rgba(236, 230, 214, 0.32);
+      --gold: #E3A93B;
+      --font-display: 'IBM Plex Mono', ui-monospace, monospace;
+      --font-body: 'Newsreader', Georgia, serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: var(--font-body);
-      background:
-        radial-gradient(circle at top left, rgba(215, 168, 79, 0.18), transparent 35%),
-        radial-gradient(circle at top right, rgba(27, 73, 156, 0.4), transparent 38%),
-        linear-gradient(135deg, var(--blue-950), var(--blue-900) 52%, #061026);
-      color: var(--text);
+      background: var(--ink);
+      color: var(--paper);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -39,161 +36,177 @@
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid var(--card-border);
-      border-radius: 28px;
+      background: var(--ink-raised);
+      border: 1px solid var(--line);
       padding: 40px 36px;
       width: 100%;
       max-width: 420px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
-      animation: card-in 0.5s ease;
+      opacity: 0;
+      animation: card-in 0.5s ease forwards;
     }
 
     @keyframes card-in {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .card { animation: none; }
+      .card { animation: none; opacity: 1; }
     }
 
     .logo {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 28px;
-      font-weight: 700;
+      margin-bottom: 30px;
+      font-weight: 600;
       letter-spacing: 0.04em;
-      font-size: 0.95rem;
+      text-transform: uppercase;
+      font-size: 0.86rem;
       font-family: var(--font-display);
     }
 
     .logo img {
-      width: 44px;
-      height: 44px;
+      width: 36px;
+      height: 36px;
       object-fit: contain;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.04);
-      padding: 3px;
+    }
+
+    .label {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: inline-block;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(227, 169, 59, 0.4);
+      margin-bottom: 18px;
     }
 
     h1 {
       font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 1.7rem;
+      font-weight: 700;
+      font-size: 1.5rem;
       letter-spacing: -0.01em;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
-    h1 span { color: var(--gold-light); font-style: italic; font-weight: 500; }
-
     .subtitle {
+      font-family: var(--font-body);
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 28px;
+      font-size: 1.02rem;
+      margin-bottom: 30px;
     }
 
     .tab-row {
       display: flex;
-      gap: 0;
-      margin-bottom: 24px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.1);
+      gap: 24px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-display);
     }
 
     .tab {
-      flex: 1;
-      padding: 10px;
-      background: rgba(255,255,255,0.04);
+      padding: 0 0 12px;
+      background: none;
       border: none;
+      border-bottom: 2px solid transparent;
       color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      transition: color 0.2s, border-color 0.2s;
+      margin-bottom: -1px;
     }
 
     .tab.active {
-      background: rgba(240, 207, 130, 0.15);
-      color: var(--gold-light);
+      color: var(--gold);
+      border-color: var(--gold);
     }
 
     label {
       display: block;
-      font-size: 0.88rem;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
+      margin-bottom: 8px;
     }
 
     input {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.06);
-      color: var(--text);
+      border: 1px solid var(--line-strong);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-body);
       font-size: 1rem;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       outline: none;
       transition: border-color 0.2s;
     }
 
-    input:focus {
-      border-color: rgba(240, 207, 130, 0.5);
-    }
+    input:focus { border-color: var(--gold); }
 
     button.primary {
       width: 100%;
-      padding: 14px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #07142f;
-      font-weight: 800;
-      font-size: 1rem;
-      border: none;
+      padding: 15px;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(215, 168, 79, 0.2);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    button.primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(215, 168, 79, 0.32); }
-    button.primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    button.primary:hover { background: transparent; color: var(--gold); }
+    button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .message {
       margin-top: 16px;
       padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.92rem;
+      border: 1px solid var(--line);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
       display: none;
     }
 
     .message.error {
-      background: rgba(255, 80, 80, 0.12);
-      border: 1px solid rgba(255, 80, 80, 0.3);
-      color: #ff9494;
+      border-color: rgba(214, 92, 92, 0.4);
+      color: #E19191;
     }
 
     .message.success {
-      background: rgba(80, 200, 120, 0.12);
-      border: 1px solid rgba(80, 200, 120, 0.3);
-      color: #7ee8a2;
+      border-color: rgba(122, 179, 122, 0.4);
+      color: #9AC89A;
     }
 
     .app-notice {
-      margin-top: 20px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(240, 207, 130, 0.08);
-      border: 1px solid rgba(240, 207, 130, 0.2);
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
       color: var(--muted);
-      font-size: 0.88rem;
-      text-align: center;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
     }
 
-    .app-notice strong { color: var(--gold-light); }
+    .app-notice .k {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body>
@@ -201,11 +214,12 @@
 <div class="card">
   <div class="logo">
     <img src="logo.png" alt="Understanding Rallies logo" />
-    <span>UNDERSTANDING RALLIES</span>
+    <span>Understanding Rallies</span>
   </div>
 
-  <h1><span>Sign in</span> to your account</h1>
-  <p class="subtitle">Access your UR Logger Pro subscription and features.</p>
+  <span class="label">Account</span>
+  <h1>Sign in</h1>
+  <p class="subtitle">Access your Understanding Rallies account.</p>
 
   <div class="tab-row">
     <button class="tab active" id="tab-login" onclick="showTab('login')">Login</button>
@@ -237,7 +251,7 @@
   <div class="message" id="msg"></div>
 
   <div class="app-notice">
-    <strong>Logging in from UR Logger?</strong><br>
+    <span class="k">Logging in from UR Logger?</span>
     After signing in you will be redirected back to the app automatically.
   </div>
 </div>
@@ -260,7 +274,7 @@
   // token to an attacker's site (an "open redirect" / token-theft attack).
 
   // The desktop app listens on a local loopback port, e.g.
-  // http://localhost:1234/callback — allow ONLY that, nothing else.
+  // http://localhost:1234/callback, allow ONLY that, nothing else.
   function safeCallback(raw) {
     if (!raw) return null;
     try {
@@ -336,7 +350,7 @@
       window.location.href = rd;
       return;
     }
-    // No specific redirect — send to pricing page by default
+    // No specific redirect: send to pricing page by default
     showMsg("Login successful! Redirecting...", "success");
     setTimeout(() => {
       window.location.href = "pricing.html";
