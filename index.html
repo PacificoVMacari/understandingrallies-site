@@ -435,6 +435,8 @@
       color: var(--muted);
       letter-spacing: 0.02em;
     }
+    .footer-row a { border-bottom: 1px solid var(--line); }
+    .footer-row a:hover { color: var(--gold); border-color: var(--gold); }
 
     @media (max-width: 880px) {
       .hero-grid, .planner-split, .store-split, .contact-split { grid-template-columns: 1fr; }
@@ -638,6 +640,7 @@
         <div class="section-head">
           <h2 style="font-size:clamp(1.6rem,2.8vw,2.1rem); font-weight:600; margin-bottom:14px;">Privacy policy.</h2>
           <p>Understanding Rallies is committed to protecting your privacy. This policy applies to all apps published by Understanding Rallies, including UR Logger and UR Coaching Planner.</p>
+          <p>UR Courtside, our Android scoring app, has its own policy: <a href="privacy/courtside/" style="color: var(--gold); border-bottom: 1px solid var(--gold);">UR Courtside privacy policy</a>.</p>
         </div>
         <div class="box privacy-full">
           <span class="privacy-meta">Last updated: September 2026</span>
@@ -714,6 +717,7 @@
     <div class="container footer-row">
       <span>© <span id="year"></span> Understanding Rallies. All rights reserved.</span>
       <span>Developer of UR Logger, UR Coaching Planner, and the URSquash suite of squash software.</span>
+      <span><a href="#privacy">Privacy</a> &middot; <a href="privacy/courtside/">UR Courtside privacy</a></span>
     </div>
   </footer>
 
